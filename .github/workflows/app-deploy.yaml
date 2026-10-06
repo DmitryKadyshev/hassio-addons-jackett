@@ -188,14 +188,14 @@ jobs:
         run: |
           sources=()
           for arch in $(echo "${ARCHITECTURES}" | jq -r '.[]'); do
-            sources+=("ghcr.io/${REPO_OWNER}/addon-jackett/${arch}:${VERSION}")
+            sources+=("${IMAGE}/${arch}:${VERSION}")
           done
 
           docker buildx imagetools create \
-            --tag "ghcr.io/${REPO_OWNER}/addon-jackett:${ENVIRONMENT}" \
+            --tag "${IMAGE}:${ENVIRONMENT}" \
             "${sources[@]}"
 
           docker buildx imagetools create \
-            --tag "ghcr.io/${REPO_OWNER}/addon-jackett:${VERSION}" \
+            --tag "${IMAGE}:${VERSION}" \
             "${sources[@]}"
 
