@@ -5,7 +5,7 @@ FROM $BUILD_FROM
 SHELL ["/bin/bash", "-o", "pipefail", "-c"]
 
 ARG BUILD_ARCH
-ARG JACKETT_RELEASE
+ARG JACKETT_RELEASE=v0.25.97
 
 ENV XDG_CONFIG_HOME="/config"
 
