@@ -5,7 +5,7 @@ FROM $BUILD_FROM
 SHELL ["/bin/bash", "-o", "pipefail", "-c"]
 
 ARG BUILD_ARCH
-ARG JACKETT_RELEASE=v0.25.97
+ARG JACKETT_RELEASE=v0.25.109
 
 ENV XDG_CONFIG_HOME="/config"
 
@@ -25,7 +25,7 @@ RUN apt-get update \
     && if [ "${BUILD_ARCH}" = "aarch64" ]; then ARCH="ARM64"; fi \
     && if [ "${BUILD_ARCH}" = "amd64" ]; then ARCH="AMDx64"; fi \
     && if [ "${BUILD_ARCH}" = "armv7" ]; then ARCH="ARM32"; fi \
-    && curl -o /tmp/jackett.tar.gz -L \
+    && curl -fsSL -o /tmp/jackett.tar.gz \
         "https://github.com/Jackett/Jackett/releases/download/${JACKETT_RELEASE}/Jackett.Binaries.Linux${ARCH}.tar.gz" \
     && tar xf /tmp/jackett.tar.gz -C /opt/Jackett --strip-components=1 \
     && apt-get clean \
